@@ -50,10 +50,10 @@ An open-source, local-first download manager that accelerates multi-connection d
 
 ### Debian, Ubuntu, and Linux Mint (`.deb`)
 
-Download `hydra_1.1.1_amd64.deb` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.1) page, or install via terminal:
+Download `hydra-downloader_1.1.1_amd64.deb` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.1) page, or install via terminal:
 
 ```bash
-curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hydra_1.1.1_amd64.deb && sudo apt install ./hydra_1.1.1_amd64.deb
+curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hydra-downloader_1.1.1_amd64.deb && sudo apt install ./hydra-downloader_1.1.1_amd64.deb
 ```
 
 1. **Install the package.** It installs all binaries, registers the GTK 4 desktop app (`hydra-gui`), adds the tray icon (`hydra-tray`), provisions your private user token, and enables `systemd --user` background autostart.
@@ -67,10 +67,10 @@ curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hyd
 
 ### Fedora and RHEL (`.rpm`)
 
-Download `hydra-1.1.1-1.x86_64.rpm` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.1) page, or install via terminal:
+Download `hydra-downloader-1.1.1-1.x86_64.rpm` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.1) page, or install via terminal:
 
 ```bash
-curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hydra-1.1.1-1.x86_64.rpm && sudo dnf install ./hydra-1.1.1-1.x86_64.rpm
+curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hydra-downloader-1.1.1-1.x86_64.rpm && sudo dnf install ./hydra-downloader-1.1.1-1.x86_64.rpm
 ```
 
 ---
