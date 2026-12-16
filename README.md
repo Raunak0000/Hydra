@@ -12,7 +12,7 @@ An open-source, local-first download manager that accelerates multi-connection d
 
 [![Go 1.25+](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go&logoColor=white)](https://go.dev/)
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86__64-informational?style=flat&logo=linux&logoColor=white)](https://github.com/Raunak0000/Hydra)
-[![Release](https://img.shields.io/badge/release-v1.1.1-blue?style=flat)](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.1)
+[![Release](https://img.shields.io/badge/release-v1.1.2-blue?style=flat)](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.2)
 [![Firefox Extension](https://img.shields.io/badge/Firefox-Extension%20v4.1.0-orange?style=flat&logo=firefox-browser&logoColor=white)](https://addons.mozilla.org/firefox/addon/hydra-downloader/)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPLv3-green?style=flat)](LICENSE)
 
@@ -50,10 +50,10 @@ An open-source, local-first download manager that accelerates multi-connection d
 
 ### Debian, Ubuntu, and Linux Mint (`.deb`)
 
-Download `hydra-downloader_1.1.1_amd64.deb` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.1) page, or install via terminal:
+Download `hydra-downloader_1.1.2_amd64.deb` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.2) page, or install via terminal:
 
 ```bash
-curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hydra-downloader_1.1.1_amd64.deb && sudo apt install ./hydra-downloader_1.1.1_amd64.deb
+curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.2/hydra-downloader_1.1.2_amd64.deb && sudo apt install ./hydra-downloader_1.1.2_amd64.deb
 ```
 
 1. **Install the package.** It installs all binaries, registers the GTK 4 desktop app (`hydra-gui`), adds the tray icon (`hydra-tray`), provisions your private user token, and enables `systemd --user` background autostart.
@@ -67,10 +67,10 @@ curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hyd
 
 ### Fedora and RHEL (`.rpm`)
 
-Download `hydra-downloader-1.1.1-1.x86_64.rpm` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.1) page, or install via terminal:
+Download `hydra-downloader-1.1.2-1.x86_64.rpm` from the [Releases](https://github.com/Raunak0000/Hydra/releases/tag/v1.1.2) page, or install via terminal:
 
 ```bash
-curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.1/hydra-downloader-1.1.1-1.x86_64.rpm && sudo dnf install ./hydra-downloader-1.1.1-1.x86_64.rpm
+curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.2/hydra-downloader-1.1.2-1.x86_64.rpm && sudo dnf install ./hydra-downloader-1.1.2-1.x86_64.rpm
 ```
 
 ---

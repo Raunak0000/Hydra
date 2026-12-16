@@ -2,6 +2,12 @@
 
 All notable changes to Hydra are documented in this file.
 
+## [v1.1.2] - 2026-12-16
+
+### Fixed
+- **UI Inconsistencies (PR #2):** Resolved UI inconsistencies in the headerbar and settings dialog (closes #1).
+- **Package Name Collision:** Renamed `.deb` / `.rpm` package from `hydra` to `hydra-downloader` to prevent `apt upgrade` from overwriting Hydra with `thc-hydra`.
+
 ## [v1.1.1] - 2026-11-13
 
 ### Fixed
