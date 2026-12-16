@@ -170,12 +170,12 @@ Hydra runs entirely on your machine. Your downloads, links, cookies, and databas
 
 ### Debian / Ubuntu (`.deb`):
 ```bash
-sudo apt remove hydra
+sudo apt remove hydra-downloader
 ```
 
 ### Fedora / RHEL (`.rpm`):
 ```bash
-sudo dnf remove hydra
+sudo dnf remove hydra-downloader
 ```
 
 ### Source installation:

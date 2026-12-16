@@ -1,4 +1,4 @@
-name: "hydra"
+name: "hydra-downloader"
 arch: "amd64"
 platform: "linux"
 version: "v1.1.1"

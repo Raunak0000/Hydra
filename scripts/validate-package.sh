@@ -11,7 +11,7 @@ if [[ -z "$VERSION" ]]; then
     exit 1
 fi
 
-DEB_PKG="dist/hydra_${VERSION}_amd64.deb"
+DEB_PKG="dist/hydra-downloader_${VERSION}_amd64.deb"
 
 if [[ ! -f "$DEB_PKG" ]]; then
     echo "❌ Error: $DEB_PKG not found! Run ./build.sh first."
@@ -21,7 +21,7 @@ fi
 echo "📋 [1/5] Validating package metadata and control fields..."
 dpkg-deb -I "$DEB_PKG" > /tmp/hydra_deb_info.txt
 
-grep -q "Package: hydra" /tmp/hydra_deb_info.txt || { echo "❌ Failed: Package name mismatch"; exit 1; }
+grep -q "Package: hydra-downloader" /tmp/hydra_deb_info.txt || { echo "❌ Failed: Package name mismatch"; exit 1; }
 grep -q "Architecture: amd64" /tmp/hydra_deb_info.txt || { echo "❌ Failed: Architecture mismatch"; exit 1; }
 grep -qE "Version: (v)?${VERSION//./\\.}" /tmp/hydra_deb_info.txt || { echo "❌ Failed: Version mismatch"; exit 1; }
 echo "  ✓ Package metadata valid."

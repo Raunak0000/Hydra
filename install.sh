@@ -200,17 +200,17 @@ install_package_mode() {
         echo "🗑️  Removing installed Hydra package ($PKG_FORMAT)..."
         if [[ "$PKG_FORMAT" == "deb" ]]; then
             if command -v apt-get >/dev/null 2>&1; then
-                run_as_root apt-get remove -y hydra
+                run_as_root apt-get remove -y hydra-downloader
             else
-                run_as_root dpkg -r hydra
+                run_as_root dpkg -r hydra-downloader
             fi
         else
             if command -v dnf >/dev/null 2>&1; then
-                run_as_root dnf remove -y hydra
+                run_as_root dnf remove -y hydra-downloader
             elif command -v zypper >/dev/null 2>&1; then
-                run_as_root zypper --non-interactive remove hydra
+                run_as_root zypper --non-interactive remove hydra-downloader
             else
-                run_as_root rpm -e hydra
+                run_as_root rpm -e hydra-downloader
             fi
         fi
         echo "✅ Hydra package removed."
@@ -223,7 +223,7 @@ install_package_mode() {
 
     local pkg_file=""
     if [[ "$PKG_FORMAT" == "deb" ]]; then
-        pkg_file="$(ls -1t dist/hydra_*_amd64.deb 2>/dev/null | head -n1 || true)"
+        pkg_file="$(ls -1t dist/hydra-downloader_*_amd64.deb 2>/dev/null | head -n1 || true)"
         if [[ -z "$pkg_file" ]]; then
             echo "Error: No .deb package found in dist/. Run ./build.sh first." >&2
             exit 1
@@ -235,7 +235,7 @@ install_package_mode() {
             run_as_root dpkg -i "./$pkg_file"
         fi
     else
-        pkg_file="$(ls -1t dist/hydra-*.x86_64.rpm 2>/dev/null | head -n1 || true)"
+        pkg_file="$(ls -1t dist/hydra-downloader-*.x86_64.rpm 2>/dev/null | head -n1 || true)"
         if [[ -z "$pkg_file" ]]; then
             echo "Error: No .rpm package found in dist/. Run ./build.sh first." >&2
             exit 1
