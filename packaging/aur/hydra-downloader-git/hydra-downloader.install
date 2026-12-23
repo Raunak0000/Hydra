@@ -1,0 +1,42 @@
+post_install() {
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl --global enable hydra.service >/dev/null 2>&1 || true
+  fi
+  echo "Hydra installed. Run 'systemctl --user restart hydra.service' or log out and back in to start the background engine."
+}
+
+post_upgrade() {
+  post_install
+  if [ -n "${SUDO_USER:-}" ] && [ "${SUDO_USER}" != "root" ]; then
+    local sudo_uid runtime_dir
+    sudo_uid="$(id -u "$SUDO_USER" 2>/dev/null || true)"
+    runtime_dir="/run/user/$sudo_uid"
+    if [ -n "$sudo_uid" ] && [ -S "$runtime_dir/bus" ] && command -v runuser >/dev/null 2>&1; then
+      runuser -u "$SUDO_USER" -- env \
+        XDG_RUNTIME_DIR="$runtime_dir" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime_dir/bus" \
+        systemctl --user daemon-reload >/dev/null 2>&1 || true
+      runuser -u "$SUDO_USER" -- env \
+        XDG_RUNTIME_DIR="$runtime_dir" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime_dir/bus" \
+        systemctl --user restart hydra.service >/dev/null 2>&1 || true
+    fi
+  fi
+}
+
+pre_remove() {
+  if [ -n "${SUDO_USER:-}" ] && [ "${SUDO_USER}" != "root" ]; then
+    local sudo_uid runtime_dir
+    sudo_uid="$(id -u "$SUDO_USER" 2>/dev/null || true)"
+    runtime_dir="/run/user/$sudo_uid"
+    if [ -n "$sudo_uid" ] && [ -S "$runtime_dir/bus" ] && command -v runuser >/dev/null 2>&1; then
+      runuser -u "$SUDO_USER" -- env \
+        XDG_RUNTIME_DIR="$runtime_dir" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime_dir/bus" \
+        systemctl --user stop hydra.service >/dev/null 2>&1 || true
+    fi
+  fi
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl --global disable hydra.service >/dev/null 2>&1 || true
+  fi
+}
