@@ -75,6 +75,18 @@ curl -4 -fSL -O https://github.com/Raunak0000/Hydra/releases/download/v1.1.2/hyd
 
 ---
 
+### Arch Linux and Derivatives (AUR / `makepkg`)
+
+Build and install directly from the included `PKGBUILD` (`packaging/aur/hydra-downloader` or `packaging/aur/hydra-downloader-git`):
+
+```bash
+git clone https://github.com/Raunak0000/Hydra.git
+cd Hydra/packaging/aur/hydra-downloader
+makepkg -si
+```
+
+---
+
 ### User-Level Source Install (No root required)
 
 If you prefer building and installing directly into `~/.local`:
@@ -176,6 +188,11 @@ sudo apt remove hydra-downloader
 ### Fedora / RHEL (`.rpm`):
 ```bash
 sudo dnf remove hydra-downloader
+```
+
+### Arch Linux:
+```bash
+sudo pacman -Rns hydra-downloader
 ```
 
 ### Source installation:

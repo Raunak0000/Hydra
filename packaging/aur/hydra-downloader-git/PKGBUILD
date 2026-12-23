@@ -1,0 +1,71 @@
+# Maintainer: Raunak Warrier <raunakwarrier@outlook.com>
+pkgname=hydra-downloader-git
+pkgver=1.1.2.r0.g1ebfc0b
+pkgrel=1
+pkgdesc="High-performance, multi-threaded native Linux download engine with GTK 4 GUI and browser integration (git)"
+arch=('x86_64')
+url="https://github.com/Raunak0000/Hydra"
+license=('GPL-3.0-or-later')
+depends=(
+  'python'
+  'python-gobject'
+  'gtk4'
+  'libadwaita'
+  'libayatana-appindicator'
+  'hicolor-icon-theme'
+  'desktop-file-utils'
+  'systemd'
+)
+makedepends=('go>=1.25' 'git')
+provides=('hydra-downloader')
+conflicts=('hydra-downloader')
+install="hydra-downloader.install"
+source=("hydra::git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd hydra
+  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+  cd hydra
+  export CGO_CPPFLAGS="${CPPFLAGS}"
+  export CGO_CFLAGS="${CFLAGS}"
+  export CGO_CXXFLAGS="${CXXFLAGS}"
+  export CGO_LDFLAGS="${LDFLAGS}"
+  export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+
+  mkdir -p bin
+  go build -ldflags="-s -w -linkmode=external" -o bin/hydra-daemon main.go
+  go build -ldflags="-s -w -linkmode=external" -o bin/hydra ./cmd/hydra-cli
+  go build -ldflags="-s -w -linkmode=external" -o bin/hydra-tui ./cmd/hydra-tui
+}
+
+check() {
+  cd hydra
+  go test -count=1 ./...
+}
+
+package() {
+  cd hydra
+
+  install -Dm755 bin/hydra-daemon "${pkgdir}/usr/bin/hydra-daemon"
+  install -Dm755 bin/hydra "${pkgdir}/usr/bin/hydra"
+  install -Dm755 bin/hydra-tui "${pkgdir}/usr/bin/hydra-tui"
+  install -Dm755 packaging/tray/hydra-tray "${pkgdir}/usr/bin/hydra-tray"
+  install -Dm755 packaging/gui/hydra-gui "${pkgdir}/usr/bin/hydra-gui"
+  install -Dm755 packaging/extension/hydra-native-host "${pkgdir}/usr/bin/hydra-native-host"
+
+  install -d "${pkgdir}/usr/share/hydra/gui/hydra_gui"
+  install -Dm644 packaging/gui/hydra_gui/*.py "${pkgdir}/usr/share/hydra/gui/hydra_gui/"
+
+  install -Dm644 packaging/systemd/hydra.service "${pkgdir}/usr/lib/systemd/user/hydra.service"
+  install -Dm644 packaging/desktop/hydra.desktop "${pkgdir}/usr/share/applications/hydra.desktop"
+  install -Dm644 packaging/desktop/hydra-gui.desktop "${pkgdir}/usr/share/applications/hydra-gui.desktop"
+  install -Dm644 packaging/autostart/hydra-daemon.desktop "${pkgdir}/etc/xdg/autostart/hydra-daemon.desktop"
+  install -Dm644 packaging/autostart/hydra-tray.desktop "${pkgdir}/etc/xdg/autostart/hydra-tray.desktop"
+  install -Dm644 packaging/icons/hydra.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/hydra.svg"
+  install -Dm644 packaging/extension/org.hydra.downloader.json "${pkgdir}/usr/lib/mozilla/native-messaging-hosts/org.hydra.downloader.json"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

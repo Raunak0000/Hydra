@@ -1,0 +1,24 @@
+pkgbase = hydra-downloader-git
+	pkgdesc = High-performance, multi-threaded native Linux download engine with GTK 4 GUI and browser integration (git)
+	pkgver = 1.1.2.r0.g1ebfc0b
+	pkgrel = 1
+	url = https://github.com/Raunak0000/Hydra
+	install = hydra-downloader.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = go>=1.25
+	makedepends = git
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = libayatana-appindicator
+	depends = hicolor-icon-theme
+	depends = desktop-file-utils
+	depends = systemd
+	provides = hydra-downloader
+	conflicts = hydra-downloader
+	source = hydra::git+https://github.com/Raunak0000/Hydra.git
+	sha256sums = SKIP
+
+pkgname = hydra-downloader-git
